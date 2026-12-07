@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Booking System - USTED</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+body { background:#fff5f0; color:#333; }
+header { background:linear-gradient(135deg,#ff6b35,#f7931e,#ffcc00); color:white; text-align:center; padding:40px 20px; }
+header h1 { font-size:38px; margin-bottom:10px; text-shadow:1px 1px 3px rgba(0,0,0,0.3); }
+header p { font-size:18px; }
+.hero { width:100%; height:280px; object-fit:cover; display:block; }
+.container { max-width:900px; margin:20px auto; padding:0 15px; }
+.card { background:white; border-radius:15px; padding:25px; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.card h2 { color:#ff6b35; margin-bottom:15px; }
+.rooms { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.room { background:#fff5f0; padding:12px; border-radius:12px; text-align:center; border:2px solid #ffe0b2; }
+.room img { width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
+.room h3 { color:#1e3a5f; margin-bottom:5px; }
+.room p { color:#ff6b35; font-weight:bold; }
+.room small { color:#666; }
+label { display:block; margin:12px 0 5px; font-weight:bold; }
+input, select { width:100%; padding:12px; border:2px solid #ffe0b2; border-radius:8px; font-size:16px; }
+button { width:100%; background:linear-gradient(135deg,#ff6b35,#f7931e); color:white; border:none; padding:15px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:15px; }
+button:hover { background:#e65100; }
+.member { display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #eee; }
+#success { display:none; background:#d4edda; color:#155724; padding:15px; border-radius:10px; margin-top:15px; text-align:center; font-weight:bold; }
+footer { text-align:center; padding:20px; color:#888; }
+@media(max-width:600px){ .rooms{grid-template-columns:1fr;} header h1{font-size:28px;} .hero{height:180px;} }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Hostel Booking System</h1>
+<p>USTED Booking System - Kumasi</p>
+<p>📍 Kumasi, Ghana | 📞 055 123 4567</p>
+</header>
+
+<img class="hero" src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&q=80" alt="Beautiful Hostel Building">
+
+<div class="container">
+
+<div class="card">
+<h2>🛏️ Available Rooms & Prices - With Pictures!</h2>
+<div class="rooms">
+<div class="room">
+<img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600&q=80" alt="Single Room">
+<h3>1 in a Room - Single</h3><p>GH₵ 1,500 / Semester</p><small>Private Room, Fan, Study Table, Wardrobe</small></div>
+<div class="room">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="2 in a Room">
+<h3>2 in a Room</h3><p>GH₵ 1,200 / Semester</p><small>Shared Room, 2 Beds, Fan, 2 Wardrobes</small></div>
+<div class="room">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="3 in a Room">
+<h3>3 in a Room</h3><p>GH₵ 1,000 / Semester</p><small>Shared Room, 3 Beds, Study Tables</small></div>
+<div class="room">
+<img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="4 in a Room">
+<h3>4 in a Room</h3><p>GH₵ 800 / Semester</p><small>Shared Room, 4 Beds, Big Room</small></div>
+</div>
+<p style="margin-top:15px;">✅ Free WiFi | ✅ Water 24/7 | ✅ Security | ✅ Study Room | ✅ Kitchen</p>
+</div>
+
+<div class="card">
+<h2>📅 Book Your Hostel Room</h2>
+<label>Your Full Name</label>
+<input type="text" id="name" placeholder="Enter your full name">
+<label>Index Number</label>
+<input type="text" id="index" placeholder="Enter your index number">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="055 123 4567">
+<label>Select Room Type</label>
+<select id="room">
+<option>1 in a Room - GH₵ 1,500</option>
+<option>2 in a Room - GH₵ 1,200</option>
+<option>3 in a Room - GH₵ 1,000</option>
+<option>4 in a Room - GH₵ 800</option>
+</select>
+<label>Select Semester</label>
+<select id="semester"><option>First Semester</option><option>Second Semester</option></select>
+<label>Select Gender</label>
+<select id="gender"><option>Female</option><option>Male</option></select>
+<button onclick="bookNow()">Book Room Now</button>
+<div id="success">✅ Booking Successful!</div>
+</div>
+
+<div class="card">
+<h2>👥 Group Members</h2>
+<p style="margin-bottom:12px;">This project was developed by:</p>
+<div class="member"><span><b>1.</b> Amoh Desmond</span><span>5240210012</span></div>
+<div class="member"><span><b>2.</b> Desmond Kofi Boakye</span><span>5240210013</span></div>
+<div class="member"><span><b>3.</b> Mavis Awuah Baffour</span><span>5240210014</span></div>
+<div class="member"><span><b>4.</b> Mabel Amoah</span><span>5240210015</span></div>
+<div class="member"><span><b>5.</b> Hagar Obeng Pomaa</span><span>5240210016</span></div>
+</div>
+
+<div class="card">
+<h2>📞 Contact Us</h2>
+<p>📍 Location: Kumasi, Ghana - USTED</p>
+<p>📞 Phone: 055 123 4567</p>
+<p>📧 Email: ustedhostel@gmail.com</p>
+<p>🕐 Office Hours: Mon - Sat, 8am - 6pm</p>
+</div>
+
+</div>
+
+<footer><p>© 2026 Hostel Booking System - USTED | Made by Group Members</p></footer>
+
+<script>
+function bookNow(){
+  let name = document.getElementById('name').value;
+  let phone = document.getElementById('phone').value;
+  if(name == "" || phone == ""){ alert("Please enter your name and phone number"); return; }
+  document.getElementById('success').style.display = 'block';
+  document.getElementById('success').innerHTML = "✅ Booking Successful! Thank you " + name + "! We will call you on " + phone + " to confirm your room.";
+}
+</script>
+</body>
+</html>
